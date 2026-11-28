@@ -8,7 +8,7 @@ Adds one to the badge at the top of your README on every push.
 
 ## Install
 
-1. Fork this repository, or copy `count.txt`, `.github/workflows/likes.yml` and `tools/bump.py` into your own repo.
+1. Fork this repository, or copy `count.txt`, `.github/workflows/likes.yml` and `tools/bump.py` into your own repo. The workflow runs `python3 tools/bump.py`, so the script is required; `tools/render.py` is only for the local ASCII view.
 2. Open **Settings → Actions → General → Workflow permissions** and pick **Read and write permissions**, otherwise the workflow cannot commit the increment back.
 
 Then push any commit and the counter goes up. Optional ASCII view, locally:
@@ -23,7 +23,7 @@ $ python3 tools/render.py
 
 One workflow and one text file, no server. `count.txt` holds the integer; on `on: push` the workflow reads it, adds one, writes it back, and regenerates the badge line at the top of README with `tools/bump.py` before committing and pushing.
 
-The commit message carries `[skip likes]` and the job also checks the actor, so the workflow never triggers itself. A `concurrency` group serialises pushes on the same branch so no increment is lost. The badge is a static shields image with the number in the URL — no external API is queried.
+`tools/bump.py` rewrites the badge between the `<!-- likes:badge -->` and `<!-- /likes:badge -->` markers in your README — keep both lines or the script exits with an error. The commit message carries `[skip likes]` and the job also checks the actor, so the workflow never triggers itself. A `concurrency` group serialises pushes on the same branch so no increment is lost. The badge is a static shields image with the number in the URL — no external API is queried.
 
 ## Uninstall
 
