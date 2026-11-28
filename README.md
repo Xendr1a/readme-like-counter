@@ -1,24 +1,17 @@
 # readme-like-counter
 
-README 点赞计数器，每次 push 自动 +1。
+Adds one to the badge at the top of your README on every push.
 
 <!-- likes:badge -->
-[![被 push 了 2 次](https://img.shields.io/badge/%E8%A2%AB%20push%20%E4%BA%86-2%20%E6%AC%A1-ff69b4)](https://github.com/Xendr1a/readme-like-counter)
+[![pushed 1 time](https://img.shields.io/badge/%E8%A2%AB%20push%20%E4%BA%86-1%20%E6%AC%A1-ff69b4)](https://github.com/Xendr1a/readme-like-counter)
 <!-- /likes:badge -->
 
-数字是静态的：每次 push，workflow 把 `count.txt` +1 并重新生成上面这行 badge。
+## Install
 
-## 装法
+1. Fork this repository, or copy `count.txt`, `.github/workflows/likes.yml` and `tools/bump.py` into your own repo.
+2. Open **Settings → Actions → General → Workflow permissions** and pick **Read and write permissions**, otherwise the workflow cannot commit the increment back.
 
-1. **Fork** 这个仓库（或直接把 `count.txt` 和 `.github/workflows/likes.yml` 复制进你自己的仓库）。
-2. 打开 **Settings → Actions → General → Workflow permissions**，选 **Read and write permissions**——否则 workflow 没法把 +1 提交回来。
-3. （可选）改 `tools/bump.py` 顶部的 `LABEL` / `COLOR` 换文案或颜色。badge 是 shields 静态式，URL 里不含 owner/repo，fork 后无需替换；badge 的点击链接按 `GITHUB_REPOSITORY` 自动指向你的仓库。
-
-之后往仓库 push 任意一次提交，计数就会 +1。
-
-## 用法
-
-没有可执行的命令——push 即点赞。想本地看数字：
+Then push any commit and the counter goes up. Optional ASCII view, locally:
 
 ```console
 $ python3 tools/render.py
@@ -26,19 +19,17 @@ $ python3 tools/render.py
 [░░░░░░░░] 0 / 100
 ```
 
-里程碑：100 → 🎉，1000 → 🚀（仅本地 `tools/render.py`，不进 CI）。
+## How it works
 
-## 卸载
+One workflow and one text file, no server. `count.txt` holds the integer; on `on: push` the workflow reads it, adds one, writes it back, and regenerates the badge line at the top of README with `tools/bump.py` before committing and pushing.
 
-删掉 `count.txt` 和 `.github/workflows/likes.yml`，计数就停；不想显示就删 README 顶部的 badge 区块（`<!-- likes:badge -->` 到 `<!-- /likes:badge -->` 之间的那行）。
+The commit message carries `[skip likes]` and the job also checks the actor, so the workflow never triggers itself. A `concurrency` group serialises pushes on the same branch so no increment is lost. The badge is a static shields image with the number in the URL — no external API is queried.
 
-## 行为边界
+## Uninstall
 
-- 全部逻辑是一个 workflow + 一个 txt，没有服务端，不依赖任何外部接口的实时查询。
-- workflow 提交信息带 `[skip likes]`，加上 `if:` 里的 actor 判断，杜绝自我循环；`concurrency` 分组让同一分支的并发 push 串行执行，避免丢更新。
-- badge 是 shields 静态徽章，数字 N 写死在 URL 里（中文经 URL 编码）。
-- 想用 shields 动态式（`/github/...`）才需要替换 URL 里的 owner/repo。
+Delete `.github/workflows/likes.yml` and `count.txt`, then remove the badge line from README.
 
-## License
+## Known limits
 
-MIT，见 [LICENSE](LICENSE)。
+- The repository must allow Actions write access, or the workflow cannot push the increment.
+- The badge number is static: only the workflow updates it, so editing `count.txt` does not refresh the badge by itself.
