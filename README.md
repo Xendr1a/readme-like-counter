@@ -1,5 +1,7 @@
 # readme-like-counter
 
+> 中文说明：[README.zh-CN.md](README.zh-CN.md)
+
 Adds one to the badge at the top of your README on every push.
 
 <!-- likes:badge -->
