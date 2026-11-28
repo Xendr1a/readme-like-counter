@@ -3,7 +3,7 @@
 Adds one to the badge at the top of your README on every push.
 
 <!-- likes:badge -->
-[![被 push 了 3 次](https://img.shields.io/badge/%E8%A2%AB%20push%20%E4%BA%86-3%20%E6%AC%A1-ff69b4)](https://github.com/Xendr1a/readme-like-counter)
+[![被 push 了 4 次](https://img.shields.io/badge/%E8%A2%AB%20push%20%E4%BA%86-4%20%E6%AC%A1-ff69b4)](https://github.com/Xendr1a/readme-like-counter)
 <!-- /likes:badge -->
 
 ## Install
