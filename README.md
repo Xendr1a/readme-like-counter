@@ -5,7 +5,7 @@ README 点赞计数器，每次 push 自动 +1。
 > 给 seriousness 一点不 seriousness。
 
 <!-- likes:badge -->
-[![被 push 了 0 次](https://img.shields.io/badge/%E8%A2%AB%20push%20%E4%BA%86-0%20%E6%AC%A1-ff69b4)](https://github.com/Xendr1a/readme-like-counter)
+[![被 push 了 1 次](https://img.shields.io/badge/%E8%A2%AB%20push%20%E4%BA%86-1%20%E6%AC%A1-ff69b4)](https://github.com/Xendr1a/readme-like-counter)
 <!-- /likes:badge -->
 
 数字是静态的：每次 push，workflow 把 `count.txt` +1 并重新生成上面这行 badge。本地看 ASCII 版：
